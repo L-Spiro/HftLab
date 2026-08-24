@@ -30,3 +30,58 @@
 *.exe
 *.out
 *.app
+
+# -----------------------------------------------------------------------------
+# HftLab Custom Directories
+# -----------------------------------------------------------------------------
+bin/
+build/
+build32/
+build64/
+
+# -----------------------------------------------------------------------------
+# CMake
+# -----------------------------------------------------------------------------
+CMakeCache.txt
+CMakeFiles/
+Makefile
+cmake_install.cmake
+install_manifest.txt
+compile_commands.json
+CMakeLists.txt.user
+
+# -----------------------------------------------------------------------------
+# Visual Studio
+# -----------------------------------------------------------------------------
+.vs/
+*.user
+*.userosscache
+*.sln.docstates
+*.suo
+*.rsuser
+*.ncb
+*.ilk
+*.pdb
+*.idb
+*.log
+*.tlog
+*.VC.db
+*.VC.opendb
+
+# -----------------------------------------------------------------------------
+# Xcode
+# -----------------------------------------------------------------------------
+*.pbxuser
+!default.pbxuser
+*.mode1v3
+*.mode2v3
+*.perspectivev3
+xcuserdata/
+*.xccheckout
+*.xcworkspace/
+!default.xcworkspace/
+DerivedData/
+*.hmap
+*.ipa
+*.dSYM/
+*.dSYM.zip
