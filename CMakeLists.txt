@@ -59,6 +59,7 @@ endif()
 # File Definitions & IDE Mirroring
 # -----------------------------------------------------------------------------
 set(SPSC_HEADERS
+	include/Common.h
     include/SpscRingBuffer.h
 )
 

@@ -8,6 +8,12 @@
 #include <thread>
 #include <vector>
 
+#if defined(_WIN32)
+#include <windows.h>
+#elif defined(__linux__)
+#include <pthread.h>
+#endif
+
 #if defined(__x86_64__) || defined(_M_X64)
 #include <immintrin.h>
 #endif
@@ -22,6 +28,30 @@ struct MarketTick {
     double									price;									/**< Simulated price level. */    
     uint32_t								quantity;								/**< Quantity traded or resting. */
 };
+
+/**
+ * \brief Pins a given thread to a specific logical CPU core.
+ *
+ * \param _thread Reference to the standard thread object.
+ * \param _coreId The zero-based index of the logical core.
+ * \return Returns true if the affinity was successfully set.
+ */
+bool pinThreadToCore( std::thread &_thread, uint32_t _coreId ) {
+#if defined(_WIN32)
+    HANDLE handle = static_cast<HANDLE>(_thread.native_handle());
+    DWORD_PTR mask = static_cast<DWORD_PTR>(1ull << _coreId);
+    return SetThreadAffinityMask( handle, mask ) != 0;
+#elif defined(__linux__)
+    cpu_set_t cpuset;
+    CPU_ZERO( &cpuset );
+    CPU_SET( _coreId, &cpuset );
+    return pthread_setaffinity_np( _thread.native_handle(), sizeof(cpu_set_t), &cpuset ) == 0;
+#else
+    static_cast<void>(_thread);
+    static_cast<void>(_coreId);
+    return false; // macOS does not support strict core pinning via POSIX.
+#endif
+}
 
 /**
  * \brief Produces sequential market ticks into the ring buffer.
@@ -98,6 +128,9 @@ int main( int _argc, char * _argv[] ) {
     // Dereference the unique_ptr to pass by reference to the worker threads.
     std::thread producer( producerThread, std::ref( (*buffer) ), totalMessages );
     std::thread consumer( consumerThread, std::ref( (*buffer) ), totalMessages, std::ref( success ) );
+
+	pinThreadToCore( producer, 2 );
+    pinThreadToCore( consumer, 3 );
 
     producer.join();
     consumer.join();

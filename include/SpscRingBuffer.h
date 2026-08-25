@@ -14,6 +14,8 @@
 
  #pragma once
 
+ #include "Common.h"
+
 #include <atomic>
 #include <cstddef>
 #include <cstdint>
@@ -21,9 +23,9 @@
 #include <type_traits>
 #include <utility>
 
-#if defined( _MSC_VER )
-#pragma warning( push )
-#pragma warning( disable : 4324 ) // warning C4324: 'hlab::SpscRingBuffer<MarketTick,65536>': structure was padded due to alignment specifier
+#if defined(_MSC_VER)
+#pragma warning(push)
+#pragma warning(disable : 4324)		// warning C4324: 'hlab::SpscRingBuffer<MarketTick,65536>': structure was padded due to alignment specifier
 #endif	// _MSC_VER
 
  namespace hlab {
@@ -167,16 +169,16 @@
 
 		storageSlot													storage[thisCapacity];					/**< The ring buffer itself. Item lifecycles are managed manually. */
 		
-		alignas( std::hardware_destructive_interference_size )		std::atomic<uint64_t> writeIdx = 0;		/**< Producer-owned sequence tracking on dedicated cache line. */
+		alignas( HLAB_CACHE_LINE )									std::atomic<uint64_t> writeIdx = 0;		/**< Producer-owned sequence tracking on dedicated cache line. */
 		uint64_t													cachedRead = 0;							/**< Producer's local copy of consumer's head index. */
 
-		alignas( std::hardware_destructive_interference_size )		std::atomic<uint64_t> readIdx = 0;		/**< Consumer-owned sequence tracking on dedicated cache line. */
+		alignas( HLAB_CACHE_LINE )									std::atomic<uint64_t> readIdx = 0;		/**< Consumer-owned sequence tracking on dedicated cache line. */
 		uint64_t													cachedWrite = 0;						/**< Consumer's local copy of consumer's tail index. */
 
 	};
 
 }	// namespace hlab
 
-#if defined( _MSC_VER )
-#pragma warning( pop )
+#if defined(_MSC_VER)
+#pragma warning(pop)
 #endif	// _MSC_VER
