@@ -12,9 +12,9 @@
  *	- No allocations.
  */
 
- #pragma once
+#pragma once
 
- #include "Common.h"
+#include "Common.h"
 
 #include <atomic>
 #include <cstddef>
@@ -28,10 +28,10 @@
 #pragma warning(disable : 4324)		// warning C4324: 'hlab::SpscRingBuffer<MarketTick,65536>': structure was padded due to alignment specifier
 #endif	// _MSC_VER
 
- namespace hlab {
+namespace hlab {
 
 	/**
-	 * Class SpscRingBuffer
+	 * \class SpscRingBuffer
 	 * \brief A performance-foxued lock-free ring buffer as you might find in HFT.
 	 * 
 	 * Description: A single-procuer/single-consumer lock-free ring buffer; something you might expect to see in HFT.

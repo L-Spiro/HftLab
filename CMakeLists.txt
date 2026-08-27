@@ -67,9 +67,19 @@ set(SPSC_SOURCES
     src/SpscRingBuffer_Main.cpp
 )
 
-# Force Visual Studio to Mirror the Physical Folder Structure.
-source_group(TREE "${CMAKE_CURRENT_SOURCE_DIR}/include" PREFIX "Header Files" FILES ${SPSC_HEADERS})
-source_group(TREE "${CMAKE_CURRENT_SOURCE_DIR}/src" PREFIX "Source Files" FILES ${SPSC_SOURCES})
+set(ITCH_HEADERS
+	include/Common.h
+    include/ItchMessages.h
+    include/ItchParser.h
+)
+set(ITCH_SOURCES
+    src/ItchParser_Main.cpp
+)
+
+# Force Visual Studio to Mirror the Physical Folder Structure
+source_group(TREE "${CMAKE_CURRENT_SOURCE_DIR}/include" PREFIX "Header Files" FILES ${SPSC_HEADERS} ${ITCH_HEADERS})
+source_group(TREE "${CMAKE_CURRENT_SOURCE_DIR}/src" PREFIX "Source Files" FILES ${SPSC_SOURCES} ${ITCH_SOURCES})
+
 
 # -----------------------------------------------------------------------------
 # Target Registration Macro
@@ -90,3 +100,4 @@ endfunction()
 # Algorithm Targets
 # -----------------------------------------------------------------------------
 add_hft_experiment(SpscRingBufferTest "${SPSC_HEADERS}" "${SPSC_SOURCES}")
+add_hft_experiment(ItchParserTest "${ITCH_HEADERS}" "${ITCH_SOURCES}")
