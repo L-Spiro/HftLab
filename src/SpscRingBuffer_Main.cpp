@@ -115,7 +115,6 @@ int main( int _argc, char * _argv[] ) {
 
     constexpr uint64_t totalMessages = 10000000;
     
-    // Allocate the ~2MB buffer on the heap to avoid a 1MB MSVC stack overflow.
     auto buffer = std::make_unique<hlab::SpscRingBuffer<MarketTick, 65536>>();
 
     std::cout << "Starting SPSC Ring Buffer Benchmark..." << std::endl;
@@ -125,7 +124,6 @@ int main( int _argc, char * _argv[] ) {
     bool success = false;
     const auto start = std::chrono::high_resolution_clock::now();
 
-    // Dereference the unique_ptr to pass by reference to the worker threads.
     std::thread producer( producerThread, std::ref( (*buffer) ), totalMessages );
     std::thread consumer( consumerThread, std::ref( (*buffer) ), totalMessages, std::ref( success ) );
 
